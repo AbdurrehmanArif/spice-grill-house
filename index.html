@@ -1,0 +1,261 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spice Grill House | Order Online</title>
+    <meta name="description"
+        content="Order delicious fried chicken, burgers, pizza and more from Spice Grill House. Fast delivery, great taste!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <span class="logo-icon">🍗</span>
+                <span class="logo-text">Spice Grill House</span>
+            </div>
+            <div class="location-selector">
+                <select id="location">
+                    <option value="karachi">📍 Karachi</option>
+                    <option value="lahore">📍 Lahore</option>
+                    <option value="islamabad">📍 Islamabad</option>
+                    <option value="rawalpindi">📍 Rawalpindi</option>
+                    <option value="faisalabad">📍 Faisalabad</option>
+                </select>
+            </div>
+            <div class="header-actions">
+                <button class="btn-track" onclick="openTrackModal()">
+                    <span>🔍</span> Track Order
+                </button>
+                <button class="btn-cart" onclick="toggleCart()">
+                    <span>🛒</span>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>🔥 Crispy, Spicy, Delicious!</h1>
+            <p>Order your favorite fried chicken, burgers & more</p>
+            <div class="hero-badges">
+                <span class="badge">🚚 30-45 min delivery</span>
+                <span class="badge">💰 Free delivery within 3km</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Navigation -->
+    <nav class="category-nav">
+        <div class="category-container">
+            <button class="category-btn active" data-category="all">🍽️ All</button>
+            <button class="category-btn" data-category="deals">🎁 Deals</button>
+            <button class="category-btn" data-category="burgers">🍔 Burgers</button>
+            <button class="category-btn" data-category="chicken">🍗 Chicken</button>
+            <button class="category-btn" data-category="pizza">🍕 Pizza</button>
+            <button class="category-btn" data-category="wraps">🌯 Wraps</button>
+            <button class="category-btn" data-category="rice">🍚 Rice</button>
+            <button class="category-btn" data-category="sides">🍟 Sides</button>
+            <button class="category-btn" data-category="drinks">🥤 Drinks</button>
+            <button class="category-btn" data-category="desserts">🍨 Desserts</button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Menu Grid -->
+        <section class="menu-section">
+            <h2 class="section-title" id="menuTitle">🍽️ Our Menu</h2>
+            <div class="menu-grid" id="menuGrid">
+                <!-- Menu items will be loaded here by JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Cart Sidebar -->
+    <aside class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>🛒 Your Cart</h3>
+            <button class="close-cart" onclick="toggleCart()">✕</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="empty-cart">
+                <span>🛒</span>
+                <p>Your cart is empty</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-subtotal">
+                <span>Subtotal</span>
+                <span id="cartSubtotal">Rs 0</span>
+            </div>
+            <div class="cart-delivery">
+                <span>Delivery</span>
+                <span id="cartDelivery">Rs 150</span>
+            </div>
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cartTotal">Rs 150</span>
+            </div>
+            <button class="btn-checkout" id="checkoutBtn" onclick="openCheckoutModal()" disabled>
+                Proceed to Checkout
+            </button>
+        </div>
+    </aside>
+
+    <!-- Cart Overlay -->
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>📝 Complete Your Order</h3>
+                <button class="close-modal" onclick="closeCheckoutModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <form id="checkoutForm">
+                    <div class="form-group">
+                        <label for="customerName">Name</label>
+                        <input type="text" id="customerName" placeholder="Enter your name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerPhone">Phone Number</label>
+                        <input type="tel" id="customerPhone" placeholder="03XX-XXXXXXX" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerAddress">Delivery Address</label>
+                        <textarea id="customerAddress" placeholder="Enter your complete address" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="orderNotes">Special Instructions (Optional)</label>
+                        <textarea id="orderNotes" placeholder="Any special requests?"></textarea>
+                    </div>
+                    <div class="order-summary">
+                        <h4>Order Summary</h4>
+                        <div id="orderSummaryItems"></div>
+                        <div class="summary-total">
+                            <span>Total:</span>
+                            <span id="summaryTotal">Rs 0</span>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-place-order">🎉 Place Order</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Confirmation Modal -->
+    <div class="modal" id="confirmModal">
+        <div class="modal-content confirm-modal">
+            <div class="confirm-icon">✅</div>
+            <h2>Order Confirmed!</h2>
+            <p>Your delicious food is being prepared</p>
+            <div class="tracker-box">
+                <span>Your Tracker ID</span>
+                <div class="tracker-id" id="trackerIdDisplay">SGH-XXXXXX</div>
+                <button class="btn-copy" onclick="copyTrackerId()">📋 Copy</button>
+            </div>
+            <p class="delivery-time">🚚 Estimated delivery: 30-45 minutes</p>
+            <button class="btn-done" onclick="closeConfirmModal()">Done</button>
+        </div>
+    </div>
+
+    <!-- Track Order Modal -->
+    <div class="modal" id="trackModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🔍 Track Your Order</h3>
+                <button class="close-modal" onclick="closeTrackModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="trackId">Enter Tracker ID</label>
+                    <input type="text" id="trackId" placeholder="SGH-XXXXXX">
+                </div>
+                <button class="btn-track-order" onclick="trackOrder()">Track</button>
+                <div class="track-result" id="trackResult"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Chat Button -->
+    <button class="chat-fab" id="chatFab" onclick="toggleChat()">
+        <span class="chat-icon">💬</span>
+        <span class="chat-close">✕</span>
+    </button>
+
+    <!-- Chat Widget -->
+    <div class="chat-widget" id="chatWidget">
+        <div class="chat-header">
+            <div class="chat-avatar">🤖</div>
+            <div class="chat-info">
+                <span class="chat-name">Spice Assistant</span>
+                <span class="chat-status" id="chatStatus">Online</span>
+            </div>
+            <div class="chat-header-actions">
+                <button class="voice-toggle" id="voiceToggle" onclick="toggleVoiceOutput()" title="Toggle Voice Output">
+                    🔊
+                </button>
+                <button class="chat-minimize" onclick="toggleChat()">—</button>
+            </div>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="message bot">
+                <div class="message-content">
+                    Assalam o Alaikum! 👋 Main Spice Grill House ka assistant hoon. Kaise madad kar sakta hoon?
+                    <br><br>
+                    <small>🎤 You can use voice or text to chat with me!</small>
+                </div>
+            </div>
+        </div>
+        <div class="chat-input">
+            <button class="voice-btn" id="voiceBtn" onclick="toggleVoiceInput()" title="Voice Input">
+                🎤
+            </button>
+            <input type="text" id="chatInput" placeholder="Type or speak..." onkeypress="handleChatKeypress(event)">
+            <button onclick="sendChatMessage()" title="Send">➤</button>
+        </div>
+        <div class="voice-indicator" id="voiceIndicator">
+            <div class="voice-wave"></div>
+            <span>Listening... Speak now</span>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <span class="logo-icon">🍗</span>
+                <span>Spice Grill House</span>
+            </div>
+            <div class="footer-info">
+                <p>📞 021-111-SPICE (77423)</p>
+                <p>⏰ Open: 12 PM - 12 AM Daily</p>
+            </div>
+            <div class="footer-social">
+                <a href="#">📘</a>
+                <a href="#">📸</a>
+                <a href="#">🐦</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 Spice Grill House. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="menu-data.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
